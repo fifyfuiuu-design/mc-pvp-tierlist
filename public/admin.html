@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - MC PvP Tier List</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="header">
+    <h1>MC PvP Tier List</h1>
+    <p>Admin Panel</p>
+  </div>
+
+  <!-- Login Form -->
+  <div class="login-container" id="login-section">
+    <h2>Admin Login</h2>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="login-user" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary btn-full" id="login-btn">Login</button>
+    <div class="error-msg" id="login-error"></div>
+  </div>
+
+  <!-- Admin Content (hidden until logged in) -->
+  <div id="admin-content" style="display:none">
+    <div class="admin-bar">
+      <span>Logged in as <strong id="admin-name"></strong></span>
+      <button class="btn btn-danger btn-small" id="logout-btn">Logout</button>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="crystal" style="--cat-color: #b44dff; --cat-color-glow: rgba(180,77,255,0.3)">
+        <img src="/icons/crystal.svg" alt="Crystal"> Crystal
+      </button>
+      <button class="tab" data-cat="pot" style="--cat-color: #ff4455; --cat-color-glow: rgba(255,68,85,0.3)">
+        <img src="/icons/potion.svg" alt="Pot"> Pot
+      </button>
+      <button class="tab" data-cat="sword" style="--cat-color: #44aaff; --cat-color-glow: rgba(68,170,255,0.3)">
+        <img src="/icons/sword.svg" alt="Sword"> Sword
+      </button>
+      <button class="tab" data-cat="mace" style="--cat-color: #999; --cat-color-glow: rgba(153,153,153,0.3)">
+        <img src="/icons/mace.svg" alt="Mace"> Mace
+      </button>
+    </div>
+
+    <div class="add-player-row" id="add-row">
+      <input type="text" id="add-username" placeholder="MC Username">
+      <select id="add-region">
+        <option value="EU">EU</option>
+        <option value="NA">NA</option>
+        <option value="AS">AS</option>
+        <option value="SA">SA</option>
+        <option value="OC">OC</option>
+      </select>
+      <select id="add-tier">
+        <option value="HT1">HT1</option>
+        <option value="LT1">LT1</option>
+        <option value="HT2">HT2</option>
+        <option value="LT2">LT2</option>
+        <option value="HT3">HT3</option>
+        <option value="LT3">LT3</option>
+        <option value="HT4">HT4</option>
+        <option value="LT4">LT4</option>
+        <option value="HT5">HT5</option>
+        <option value="LT5">LT5</option>
+      </select>
+      <button class="btn btn-primary" id="add-btn">Add Player</button>
+      <span class="error-msg" id="add-error"></span>
+    </div>
+
+    <div class="tier-grid" id="tier-grid"></div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
